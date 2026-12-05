@@ -20,4 +20,9 @@
   users.users.root.openssh.authorizedKeys.keys = [
     # Put your SSH public keys here. You will need this for the initial setup.
   ];
+
+  nix.settings.trusted-public-keys = [
+    # Put your Nix public keys here for remote building
+    "fednyan-1:bCiSYyO2TilONdBbhw+ReVT7chkCy/Rkan4hxR6jvA0="
+  ];
 }

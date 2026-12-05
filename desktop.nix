@@ -26,21 +26,6 @@
 
   hardware.sensor.iio.enable = true;
 
-  # Fixes auto-rotation not working on Mutter 50.5 and earlier
-  # This can be removed once nixpkgs updates to 50.6 or 51
-  nixpkgs.overlays = [
-    (final: prev: {
-      mutter = prev.mutter.overrideAttrs (old: {
-        patches = (old.patches or [ ]) ++ [
-          (prev.fetchpatch {
-            url = "https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/4962.diff";
-            hash = "sha256-MxVKeuWgq2id4RSQopJRiHA/AWAOTU+pdomAh+TkbN4=";
-          })
-        ];
-      });
-    })
-  ];
-
   /*
   boot.plymouth = {
     enable = true;
